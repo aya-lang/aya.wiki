@@ -108,3 +108,25 @@ aya> [ [1 2 3][4 5 6], +]
 aya> [ "hello" "world", K]
 [ "hw" "eo" "lr" "ll" "od" ]
 ```
+
+## The Broadcast Operator
+
+`#` is a very powerful *infix* operator. It's primary function is map. It takes the arguments from its right side and maps them to the list on the left side.
+
+```
+[1 2 3] # {1 +} .# => [2 3 4]
+```
+
+If a block is not given on the right side, `#` will collect items until an operator or variable is encountered.
+
+```
+.# Same as the previous example
+[1 2 3] # 1 + .# => [2 3 4]
+```
+
+`#` will also collect items on its left side until a list is hit. It will add these items to the front of the block being mapped to.
+
+```
+.# Also the same as the previous line
+[1 2 3] 1 # + .# => [2 3 4]
+```
