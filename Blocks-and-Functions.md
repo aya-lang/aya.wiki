@@ -1,0 +1,131 @@
+# Blocks
+Blocks contain expressions. They can be used to define functions, map instructions to lists, etc. They are denoted using curly braces `{}`.
+
+```
+{20 50 +}
+```
+They can be evaluated by using the `~` operator.
+
+```
+{20 50 +}~ .# => 70
+```
+
+When blocks are evaluated, their contents are dumped to the stack and the stack continues as normal. This is what happens when we call functions as well.
+
+```
+100 10+ {1 + 2 *}~
+    110 {1 + 2 *}~
+       110 1 + 2 *
+           111 2 *
+               222
+```
+
+## Block Header
+
+A comma (`,`) is used to specify that the block has a header. Anything before the comma is considered the header and everything after is considered the instructions. A block header is used to introduce local variables to the block in the form of arguments or local declarations. Arguments and declarations are separated by a colon (`:`). Arguments must go on the left hand side of the colon and local declarations on the right. 
+
+```
+{<arg1> <arg2> … <argN> : <local dec 1> … <local dec M, <block body>}
+```
+
+If no colon is included in the header, all variable names will be used as arguments. 
+
+```
+{<arg1> <arg2> … <argN>, <blovk body>}
+```
+
+If a colon is the first token in a block header, all variable names are considered local declarations.
+
+```
+{: <local dec 1> <local dec 2> … <local dec M>, <block body>}
+```
+
+Finally, if nothing is included in the block header, the block will be parsed as a dictionary.
+
+```
+{, <dict body>}
+```
+
+## Arguments 
+
+Arguments work like parameters in programming languages with anonymous/lambda functions. Before the block is evaluated, its arguments are popped from the stack and assigned as local variables for the block.
+
+```
+aya> 4 {a, a2*}~
+8
+```
+
+Arguments are popped in the order they are written.
+
+```
+aya> 8 4 {a b, [a b] R}~
+[8 7 6 5 4]
+```
+
+Arguments are local variables.
+
+```
+aya> 2:n 3{n, n2^}~ n
+2 9.0 2
+```
+
+## Argument Type Assertions
+
+Arguments may have type assertions. The type assertion is written as an uppercase letter (see type chart) following the argument name. Whitespace is optional.
+
+```
+1 2 {a I bI, a b +}~      .# => 3
+1.0 2.0 {aI bI, a b +}~   .# TYPE ERROR: Type error at ({ARGS}):
+                             Expected (INT)
+                             Recieved (<BIG_DECIMAL:2.0> )
+```
+
+## Local Declarations
+
+Local declarations introduce a local scope for that variable. Scope is discussed in greater detail in the Variable Scope section of this document. Local declarations can not have type declarations.
+
+```
+aya> "A":a
+"A" 
+aya> a println {:a, "B":a; a println}~ a println
+A
+B
+A
+```
+
+# Functions
+
+We now have the basic building blocks for defining functions: variable assignment and blocks. A function is simply a variable that is bound to a block. When the variable is called, the interpreted dumps the contents of the block onto the instruction stack and then continues evaluating. Functions can take advantage of anything that a normal block can including arguments and argument types.
+
+Here are a few examples of function definitions:  
+`swapcase` takes a character and swaps its case.
+
+```
+aya> {cC,c!}:swapcase;
+aya> 'q swapcase
+'Q'
+```
+
+Below is the definition of the standard library function roll, This function will move the last element of a list to the front.
+
+```
+aya> {B\.V}:roll;
+aya> [1 2 3 4] roll;
+[4 1 2 3]
+```
+
+When used with block arguments, functions can be written in very readable ways. The following function swapitems takes a list and two indices and swaps the respective elements. It uses block arguments and type assertions.
+
+```
+{listL iD jD : tmp,
+  list i I : tmp;
+  list j I  list i D
+  tmp list j D
+  list
+}:swapitems;
+
+aya> [1 2 3 4 5] 0 3 swapitems
+[ 4 2 3 1 5 ] 
+```
+
+To see more examples check out the standard library located at /base/std.elem
