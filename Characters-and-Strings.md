@@ -1,3 +1,51 @@
+#Characters 
+
+Character literals are created using single quotes. Most characters do not need closing quotes.
+
+```
+'a     .# => 'a
+'p'q   .# => 'p 'q
+```
+
+## Special Characters
+
+Using a `\` after a single quote denotes a special character. Special characters always need a closing single quote.
+
+### Unicode character literals
+
+Unicode characters are written using a `'\U___'` and need closing quotes. A space after the U is optional
+
+```
+aya> '\U 00FF'
+'ÿ'
+aya> '\U00A1'
+'¡'
+```
+
+### Named Characters
+
+Many characters have names. All names consist only of lowercase alphabetical characters. Named characters can be used like so within Aya:
+
+```
+'\alpha'     .# => 'α'
+'\pi'        .# => 'π'
+'\because'   .# => '∵'
+'\n'         .# => <newline>
+'\t'         .# => <tab>
+```
+
+To add or override a named character from within element, use the `Mk` operator. 
+
+```
+aya> '\integral'
+SYNTAX ERROR: '\integral' is not a valid special character
+
+aya> '\U222b' "integral" Mk
+
+aya> '\integral'
+'∫' 
+```
+
 # Strings
 
 Strings are created using the double quote character `"`.
