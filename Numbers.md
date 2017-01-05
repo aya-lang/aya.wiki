@@ -79,6 +79,8 @@ aya> :3p2
 88.82643961 
 ```
 
+## Root Constants
+
 Number literals of the form `:NqM` are evaluated to the literal number `N^(1/M)`. The default value of M is 2.
 
 ```
