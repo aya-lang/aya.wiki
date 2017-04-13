@@ -66,6 +66,19 @@ Special number literals also provide ways for creating numbers using binary and 
 
 Like all number literals, these values are evaluated pre-runtime. 
 
+## Scientific Notation
+
+Number literals of the form `:NeM` are evaluated to the literal number `N * 10^M`.
+
+```
+aya> :4e3
+4000 
+aya> :2.45e12
+2450000000000 
+aya> :1.1e-3
+.0011 
+```
+
 ## PI Times
 
 Number literals of the form `:NpM` are evaluated to the literal number `(N * PI)^M`. If no `M` is provided, use the value 1.
