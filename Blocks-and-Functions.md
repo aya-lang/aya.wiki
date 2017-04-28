@@ -71,18 +71,47 @@ aya> 2:n 3{n, n2^}~ n
 
 ## Argument Type Assertions
 
-Arguments may have type assertions. The type assertion is written as an uppercase letter (see type chart) following the argument name. Whitespace is optional.
+Arguments may have type assertions. Write a variable name followed by a symbol corresponding to the type.
 
 ```
-1 2 {a I bI, a b +}~      .# => 3
-1.0 2.0 {aI bI, a b +}~   .# TYPE ERROR: Type error at ({ARGS}):
-                             Expected (INT)
-                             Recieved (<BIG_DECIMAL:2.0> )
+1 2 {a::num b::num, a b +}~    .# => 3
+"1" 2 {a::num b::num, a b +}~   .# TYPE ERROR: Type error at ({ARGS}):
+                             Expected (::num)
+                             Recieved ("1" )
 ```
+
+If a user defined type defines a `type` variable as a symbol. The symbol will be used for type assertions. 
+
+```
+{,
+  ::vec :type;
+  
+  ... define vec variables and functions ...
+}:vec;
+
+{v::vec, 
+  v :P
+}:printvec;
+```
+
+The type checker will use the `.type` variable:
+
+```
+aya> 1 2 vec! :v
+<1,2> 
+aya> v printvec
+<1,2>
+aya> 3 printvec
+TYPE ERROR: Type error at ({ARGS}):
+	Expected (::vec)
+	Recieved (3 )
+```
+
 
 ## Local Declarations
 
 Local declarations introduce a local scope for that variable. Scope is discussed in greater detail in the Variable Scope section of this document. Local declarations can not have type declarations.
+
 
 ```
 aya> "A":a
@@ -101,7 +130,7 @@ Here are a few examples of function definitions:
 `swapcase` takes a character and swaps its case.
 
 ```
-aya> {cC,c!}:swapcase;
+aya> {c::char, c!}:swapcase;
 aya> 'q swapcase
 'Q'
 ```
@@ -117,7 +146,7 @@ aya> [1 2 3 4] roll;
 When used with block arguments, functions can be written in very readable ways. The following function swapitems takes a list and two indices and swaps the respective elements. It uses block arguments and type assertions.
 
 ```
-{listL iD jD : tmp,
+{listL i::num j::num : tmp,
   list i I : tmp;
   list j I  list i D
   tmp list j D
