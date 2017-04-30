@@ -122,6 +122,34 @@ B
 A
 ```
 
+All local declarations default to the value 0.
+
+```
+{: a, "a is $a" :P } ~
+```
+
+Change the default value for a local variable using an initializer. 
+
+```
+aya> {: a(10) b c("hello") d([1 2]), [a b c d] } ~
+[ 10 0 "hello" [ 1 2 ] ]
+```
+
+Variables are initialized before run time and therefore can not be variables.
+
+```
+aya> 99 :l
+99 
+aya> {: a(l), a} ~
+SYNTAX ERROR: Block header: Local Variables Initializer: Must contain only const values
+aya> .# define a as a function which evaluates to l
+aya> {: a({l}), a} ~
+99 
+aya> .# define a as a list which evaluates to l
+aya> {: a([l]), a} ~
+[ 99 ] 
+```
+
 # Functions
 
 We now have the basic building blocks for defining functions: variable assignment and blocks. A function is simply a variable that is bound to a block. When the variable is called, the interpreted dumps the contents of the block onto the instruction stack and then continues evaluating. Functions can take advantage of anything that a normal block can including arguments and argument types.
