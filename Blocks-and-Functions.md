@@ -140,14 +140,47 @@ Variables are initialized before run time and therefore can not be variables.
 ```
 aya> 99 :l
 99 
+
 aya> {: a(l), a} ~
 SYNTAX ERROR: Block header: Local Variables Initializer: Must contain only const values
+
 aya> .# define a as a function which evaluates to l
 aya> {: a({l}), a} ~
 99 
+
 aya> .# define a as a list which evaluates to l
 aya> {: a([l]), a} ~
 [ 99 ] 
+```
+
+## Keyword Arguments
+
+Aya provides a way to use keyword arguments using dictionaries and local declarations. Consider the following function:
+
+```
+{kwargs::dict : filename("") header dtype(::num),
+  kwargs .W
+
+  "filename=\"$filename\", header=$header, dtype=$dtype" :P
+}:fn;
+```
+
+The function `fn` contains 1 argument `kwargs` (the name can be anything) and three local declarations. The operator `.W` will export variables from the `kwargs` dict only if they are defined in the local scope. This means that any variables defined in `kwargs` will overwrite the initialized local variables. Every variable not given by `kwargs` dict will remain in its default state.
+
+```
+aya> {, "sales.csv":filename 1:header} fn
+filename="sales.csv", header=1, dtype=::num
+
+aya> .# The variable `useless` does not exist in the local scope of `fn`
+aya> .#    and will therefore be ignored
+aya> {, "colors.csv":filename "blah":useless} fn
+filename="colors.csv", header=0, dtype=::num
+
+aya> {, "names.csv":filename ::str:dtype} fn
+filename="names.csv", header=0, dtype=::str
+
+aya> {, } fn
+filename="", header=0, dtype=::num
 ```
 
 # Functions
