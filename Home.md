@@ -1,10 +1,10 @@
 Welcome to the aya-lang wiki!
 
-Check  the sidebar for the pages in the wiki.
+Check the sidebar for the pages in the wiki.
 
-## A Tour of Aya
+# A Tour of Aya
 
-### Overview
+## Overview
 
 Aya is a stack based programming language originally intended for code golf and programming puzzles. Unlike other stack-based programming languages, it supports user-defined types, macro-like function definitions, key-value pair dictionaries, and natural variable scoping rules allowing for more complex programs and data structures.
 
@@ -83,11 +83,11 @@ dict.a .# returns "hi"
 dict.b .# returns 4
 ```
 
-### Standard library
+## Standard library
 
 The Aya standard library consists of type definitions, mathematical functions, string and list operations, plotting tools and even a small turtle graphics library. It also defines functions and objects for working with colors, dates, files, GUI elements, and basic data structures such as queues, stacks, and sets. The standard library also contains a file which defines extended ASCII operators for use when code golfing.
 
-#### `matrix`
+### `matrix`
 
 The `matrix` type provides a basic interface and operator overloads for working with matrices.
 
@@ -113,13 +113,19 @@ aya> mat 2 ^ 100 -
 
 ```
 
-#### `golf` 
+### `golf` 
 
 `golf` defines many short variables that are useful when golfing. It also uses the `Mk` operator to add additional single character operators. In the following code, all variables `ì¶¦¥` and `r` are defined in the golf script.
 
 ```
 aya> .# Generate and print an addition table
 aya> 6r_ì¶¦¥
+   0   1   2   3   4   5
+   1   2   3   4   5   6
+   2   3   4   5   6   7
+   3   4   5   6   7   8
+   4   5   6   7   8   9
+   5   6   7   8   9  10
 ```
 
 A few more examples
