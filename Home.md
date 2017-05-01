@@ -84,8 +84,6 @@ The Aya standard library consists of type definitions, mathematical functions, s
 The `matrix` type provides a basic interface and operator overloads for working with matrices.
 
 ```
-aya> import ::matrix
-
 aya> 3 3 10 matrix.randint :mat
 |  7  8  2 |
 |  8  7  3 |
@@ -125,4 +123,19 @@ A few more examples
 ```
 aya> [ a b c d k l p w z ì í]
 [ 2 3 10 1000 [ ] 3.14159265 -1 0 {+} {-} ]
+```
+
+### `date`
+
+The date script provides a basic interface for the date parsing operators `Mh` and `MH`. It also provides basic date unit addition and subtraction.
+
+```
+aya> date.now
+May 01, 2017 12:53:25 PM 
+aya> date.now.year
+2017 
+aya> date.now 2 dates.month +
+Jul 01, 2017 8:53:42 AM 
+aya> date.now 2 dates.month + .mmddyy
+"07/01/17" 
 ```
