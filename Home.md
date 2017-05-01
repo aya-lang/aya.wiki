@@ -105,7 +105,7 @@ aya> mat 2 ^ 100 -
 
 ### `golf` 
 
-`golf` defines many short variables that are useful when golfing. It also uses the `Mk` operator to add additional single character operators. In the following code, all variables `ì¶¦¥` and `r` are defined in the golf script.
+`golf` defines many short variables that are useful when golfing. It also uses the `Mk` operator to add additional single character operators. In the following code, all variables `ì`, `¶`, `¦`, `¥` and `r` are defined in the golf script.
 
 ```
 aya> .# Generate and print an addition table
