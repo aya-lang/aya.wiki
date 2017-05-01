@@ -87,3 +87,44 @@ dict.b .# returns 4
 
 The Aya standard library consists of type definitions, mathematical functions, string and list operations, plotting tools and even a small turtle graphics library. It also defines functions and objects for working with colors, dates, files, GUI elements, and basic data structures such as queues, stacks, and sets. The standard library also contains a file which defines extended ASCII operators for use when code golfing.
 
+#### `matrix`
+
+The `matrix` type provides a basic interface and operator overloads for working with matrices.
+
+```
+aya> import ::matrix
+
+aya> 3 3 10 matrix.randint :mat
+|  7  8  2 |
+|  8  7  3 |
+|  8  4  4 |
+
+aya> mat [[0 1] 0] I
+|  7 |
+|  8 |
+ 
+aya> mat [[0 1] 0] I .t
+|  7  8 |
+
+aya> mat 2 ^ 100 -
+|   29   20  -54 |
+|   36   25  -51 |
+|   20    8  -56 |
+
+```
+
+#### `golf` 
+
+`golf` defines many short variables that are useful when golfing. It also uses the `Mk` operator to add additional single character operators. In the following code, all variables `ì¶¦¥` and `r` are defined in the golf script.
+
+```
+aya> .# Generate and print an addition table
+aya> 6r_ì¶¦¥
+```
+
+A few more examples
+
+```
+aya> [ a b c d k l p w z ì í]
+[ 2 3 10 1000 [ ] 3.14159265 -1 0 {+} {-} ]
+```
