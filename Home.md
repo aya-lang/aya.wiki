@@ -132,10 +132,13 @@ The date script provides a basic interface for the date parsing operators `Mh` a
 ```
 aya> date.now
 May 01, 2017 12:53:25 PM 
+
 aya> date.now.year
 2017 
+
 aya> date.now 2 dates.month +
 Jul 01, 2017 8:53:42 AM 
+
 aya> date.now 2 dates.month + .mmddyy
 "07/01/17" 
 ```
@@ -146,13 +149,15 @@ aya> date.now 2 dates.month + .mmddyy
 The `set` script defines a `set` type and many operator overloads. It defines `s` as a prefix operator for the set constructor allowing the syntax `s[ ... ]` to create sets.
 
 ```
-aya> import ::set
 aya> s[1 2 3 2 2 1]  .# == ([1 2 3 2 2 1] set!)
 s[ 1 2 3 ] 
+
 aya> s[1 2 3] s[2 3 4] |
 s[ 1 2 3 4 ] 
+
 aya> s[1 2 3] s[2 3 4] &
 s[ 2 3 ] 
+
 aya> s[1 2 3] s[2 5] /
 s[ 1 3 ] 
 ```
