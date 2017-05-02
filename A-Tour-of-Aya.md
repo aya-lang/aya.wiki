@@ -210,3 +210,32 @@ aya> 5 colors.red colors.blue.grad matstr:P
     0    0  255
 ```
 
+### `file`
+
+The `file` script defines variables for moving around and exploring the directory tree. It also defines the `file` type which is used for opening and editing files.
+
+```
+aya> cd "data"
+/home/nick/Documents/aya-lang/data/
+
+aya> ls
+  /rdatasets
+  catalog.csv
+  colors.csv
+  cor.csv
+  p022_names.txt
+  realvals.csv
+  satwords.txt
+  simple.csv
+  simplemat.txt
+  words.txt
+
+aya> more "simple.csv"
+A, B, C
+1, 2, 3
+4, 5, 6
+7, 8, 9
+
+aya> pwd
+/home/nick/Documents/aya-lang/data/
+```
