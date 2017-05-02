@@ -155,3 +155,28 @@ s[ 2 3 ]
 aya> s[1 2 3] s[2 5] /
 s[ 1 3 ] 
 ```
+
+### `color`
+
+The `color` script defines basic color constructors and conversions. 
+
+```
+aya> 14 57 100 color!
+(14, 57, 100) 
+
+aya> "0e3964" color.newhex
+(14, 57, 100) 
+
+aya> colors.cobalt
+(61, 89, 171) 
+
+aya> colors.cobalt.hsv
+[ 224.72727273 .64327485 .67058824 ] 
+
+aya> 5 colors.red colors.blue.grad matstr:P
+  255    0    0
+  191    0   63
+  127    0  127
+   63    0  191
+    0    0  255
+```
