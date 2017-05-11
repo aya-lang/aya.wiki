@@ -25,7 +25,7 @@ When blocks are evaluated, their contents are dumped to the stack and the stack 
 A comma (`,`) is used to specify that the block has a header. Anything before the comma is considered the header and everything after is considered the instructions. A block header is used to introduce local variables to the block in the form of arguments or local declarations. Arguments and declarations are separated by a colon (`:`). Arguments must go on the left hand side of the colon and local declarations on the right. 
 
 ```
-{<arg1> <arg2> … <argN> : <local dec 1> … <local dec M, <block body>}
+{<arg1> <arg2> … <argN> : <local dec 1> ... <local dec M>, <block body>}
 ```
 
 If no colon is included in the header, all variable names will be used as arguments. 
@@ -37,7 +37,7 @@ If no colon is included in the header, all variable names will be used as argume
 If a colon is the first token in a block header, all variable names are considered local declarations.
 
 ```
-{: <local dec 1> <local dec 2> … <local dec M>, <block body>}
+{: <local dec 1> <local dec 2> ... <local dec M>, <block body>}
 ```
 
 Finally, if nothing is included in the block header, the block will be parsed as a dictionary.
