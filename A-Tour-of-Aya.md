@@ -50,7 +50,7 @@ Block headers may include type assertions and local variable initializers.
   [a b x y z]
 }:myfun
 
-1 "cats" myfun .# => [1 "cats" 10 0 "hello"
+1 "cats" myfun .# => [1 "cats" 10 0 "hello"]
 ```
 
 Aya also supports dictionaries. `{,}` creates an empty dictionary. `.` is used for dictionary access and `.:` is used for assignment.
