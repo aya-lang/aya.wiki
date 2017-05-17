@@ -187,7 +187,7 @@ s[ 1 3 ]
 
 ### `enum`
 
-The `enum`script defines the `enum` keyword which uses dictionaries and metatables to create enums.
+The `enum` script defines the `enum` keyword which uses dictionaries and metatables to create enums.
 
 ```
 aya> enum ::shape [::circle ::triangle ::square]
