@@ -185,6 +185,29 @@ aya> s[1 2 3] s[2 5] /
 s[ 1 3 ] 
 ```
 
+### `enum`
+
+The `enum`script defines the `enum` keyword which uses dictionaries and metatables to create enums.
+
+```
+aya> enum ::shape [::circle ::triangle ::square]
+
+aya> shape
+shape 
+
+aya> shape :T
+::enum 
+
+aya> shape.circle
+shape.circle 
+
+aya> shape.circle :T
+::shape 
+
+aya> shape.circle shape.circle =
+1 
+```
+
 ### `color`
 
 The `color` script defines basic color constructors and conversions. 
