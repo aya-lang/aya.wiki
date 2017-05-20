@@ -111,3 +111,32 @@
 	<tr><td>:|</td><td>LL</td><td>LL: remove all elements in L2 from L1</td><td></td></tr>
 	<tr><td>:~</td><td>L</td><td>L: remove duplicates</td><td></td></tr>
 </table>
+<h2>Misc Operators</h2><br/>
+<table border=1>
+	<thead><tr><th>name</th><th>types</th><th>info</th><th>overload</th></tr></thead>
+	<tr><td>M!</td><td>N</td><td>N: factorial</td><td>fact</td></tr>
+	<tr><td>M$</td><td>-</td><td>-: system time in milliseconds</td><td></td></tr>
+	<tr><td>M?</td><td>N|S</td><td>N: list op descriptions where N=[0:std, 1:dot, 2:colon, 3:misc]<br />S: search all help data</td><td></td></tr>
+	<tr><td>MC</td><td>N</td><td>N: inverse cosine</td><td>acos</td></tr>
+	<tr><td>MD</td><td>N</td><td>N: given time in ms, return date params [day_of_week, year, month, day_of_month, hour, min, s]</td><td></td></tr>
+	<tr><td>MH</td><td>SS</td><td>SS: parse a date using a given format and return the time in ms</td><td></td></tr>
+	<tr><td>ML</td><td>N</td><td>N: base-10 logarithm</td><td>log</td></tr>
+	<tr><td>MO</td><td>DD</td><td>DD: set D1s metatable to D2</td><td></td></tr>
+	<tr><td>MS</td><td>N</td><td>N: inverse sine</td><td>asin</td></tr>
+	<tr><td>MT</td><td>N</td><td>N: inverse tangent</td><td>atan</td></tr>
+	<tr><td>MV</td><td>LSSNN</td><td>LSSNN: options title windowhdr msgtype dialogtype MV<br />  msgtype:<br />    1: plain<br />    2: question<br />    3: warning<br />    4: error  dialogtype:<br />    1: request string<br />    2: request number<br />    3: alert<br />    4: yes or no<br />    5: option buttons<br />    6: option dropdown<br />    7: choose file<br /></td><td></td></tr>
+	<tr><td>MX</td><td>D</td><td>D: plot<br />  parameters:<br />    plottype (::line ::scatter)<br />    title S<br />    xlabel S<br />    ylabel S<br />    height D<br />    width D<br />    xaxis [minD maxD]<br />    yaxis [minD maxD]<br />    x L&lt;N&gt;<br />    y [[nameS strokeD color[r g b] dataL], ..]<br />    show B<br />    legend B<br />    horizontal B<br />    filename S<br /></td><td></td></tr>
+	<tr><td>MZ</td><td>AN</td><td>AN: system functions<br />  S1: change prompt text<br />  A2: get working dir<br />  S3: set working dir<br />  ""3: reset working dir<br />  S4: list files in working dir + S<br />  S5: create dir in working dir + S<br />  S6: delete file or dir</td><td></td></tr>
+	<tr><td>Mc</td><td>N</td><td>N: consine</td><td>cos</td></tr>
+	<tr><td>Md</td><td>N|S</td><td>N: cast to double<br />S: parse double, if invalid, return 0.0</td><td>float</td></tr>
+	<tr><td>Me</td><td>N</td><td>N: exponential function</td><td>exp</td></tr>
+	<tr><td>Mh</td><td>NS</td><td>NS: convert the time in ms to a date string according to a given format</td><td></td></tr>
+	<tr><td>Mk</td><td>CS</td><td>CS: add special character</td><td></td></tr>
+	<tr><td>Ml</td><td>N</td><td>N: natural logarithm</td><td>ln</td></tr>
+	<tr><td>Mo</td><td>D</td><td>D: get metatable</td><td></td></tr>
+	<tr><td>Mp</td><td>N</td><td>N: list primes up to N</td><td></td></tr>
+	<tr><td>Mq</td><td>N</td><td>N: square root</td><td>sqrt</td></tr>
+	<tr><td>Mr</td><td>N</td><td>N: convert to rational number</td><td></td></tr>
+	<tr><td>Ms</td><td>N</td><td>N: sine</td><td>sin</td></tr>
+	<tr><td>Mt</td><td>N</td><td>N: tangent</td><td>tan</td></tr>
+</table>
