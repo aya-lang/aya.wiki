@@ -105,7 +105,7 @@ aya> "The final scores are $(playera playerb)!"
 "The final scores are [ 123 116 ]!"
 ```
 
-If used after a \, keep the $ char.
+If used after a `\\`, keep the $ char.
 
 ```
 aya> 10:dollars;
