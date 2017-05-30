@@ -41,7 +41,7 @@ Special number literals always begin with a colon. Special number literals can b
 :1r2   .# 1/2
 :3r    .# 3/1
 
-.# Complex numbers are separated with an I
+.# Complex numbers are separated with an i
 :1i    .# The imaginary unit
 :2i5   .# 2i + 5
 ```
