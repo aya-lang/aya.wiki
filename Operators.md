@@ -31,7 +31,7 @@
 	<tr><td>B</td><td>N|C|L</td><td>N|C: increment<br />L: uncons from front</td><td>inc</td></tr>
 	<tr><td>D</td><td>ALN</td><td>ALN: set index</td><td>setindex</td></tr>
 	<tr><td>E</td><td>N|L|S</td><td>N: 10^N<br />L|S: length</td><td>len</td></tr>
-	<tr><td>F</td><td>LB</td><td>LB: fold from right to left</td><td></td></tr>
+	<tr><td>F</td><td>LB|NN</td><td>LB: fold from right to left<br />NN: unsigned right bitshift</td><td></td></tr>
 	<tr><td>G</td><td>S|N</td><td>S: read a string from a filename or URL<br />N: isprime</td><td></td></tr>
 	<tr><td>H</td><td>SNN|LNN|NNN</td><td>SNN|LNN|NNN: convert base of N|S|L from N1 to N2</td><td></td></tr>
 	<tr><td>I</td><td>LL|LN|LB</td><td>LL|LN: get index<br />LB: filter</td><td>getindex</td></tr>
@@ -65,6 +65,8 @@
 	<tr><td>.%</td><td>NN</td><td>NN: integer division</td><td>idiv/ridiv</td></tr>
 	<tr><td>.&</td><td>SSS</td><td>SSS: replace all occurances of the regex S1 with S2 in S3</td><td></td></tr>
 	<tr><td>.'</td><td>N|S</td><td>N|S: cast to char</td><td></td></tr>
+	<tr><td>.(</td><td>NN</td><td>NN: left bitwise shift</td><td></td></tr>
+	<tr><td>.)</td><td>NN</td><td>NN: signed right bitwise shift</td><td></td></tr>
 	<tr><td>.+</td><td>NN</td><td>NN: gdc</td><td></td></tr>
 	<tr><td>.-</td><td>NN|LN|LL</td><td>NN: lcm<br />LN: remove item at index N from L<br />LL: remove items at indices L1 from L2</td><td></td></tr>
 	<tr><td>./</td><td>N</td><td>N: ceiling</td><td>ceil</td></tr>
