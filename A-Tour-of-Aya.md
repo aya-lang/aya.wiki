@@ -16,7 +16,7 @@ All lowercase letters are used for variables. The colon (`:`) operator is used f
 "World!" :snd
 ```
 
-Almost everything else is an operator. The `:P` operator will print the item on the top of the stack to stdout.
+Almost everything else, including all uppercase letters, is an operator. The `:P` operator will print the item on the top of the stack to stdout.
 
 ```
 first " " + snd + :P
