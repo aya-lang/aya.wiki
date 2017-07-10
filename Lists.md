@@ -20,23 +20,113 @@ aya> "a" "b" [2|]
 ["a" "b"]
 ```
 
+List grabbing only uses integer literals
+
+```
+aya> 2 :n
+2 
+aya> 1 2 [n| 3 4]
+ERROR: Empty stack at operator '|'
+stack:
+	1 2 
+just before:
+	
+```
+
 ## Essential List Operations
 
-Joining 2 lists
+
+### List Indexing
+
+Lists are indexed using square bracket syntax following a `.`. For Example:
 
 ```
-[1 2 3] [4 5 6] K .# => [1 2 3 4 5 6]
+aya> ["the" "cat" "in" "the" "hat"]:list
+[ "the" "cat" "in" "the" "hat" ] 
+aya> list.[0]
+"the" 
 ```
+Aya supports negative indexing, multiple indexing and filtering with this syntax.
 
-Lists can be indexed using the `I` or `.I` operators. The `.I` operator will leave both the list and the element on the stack.
+```
+aya> list.[:1]
+"hat" 
+aya> list.[1 4]
+[ "cat" "hat" ] 
+aya> list.[{E 3 =}]
+[ "the" "cat" "the" "hat" ] 
+```
 
 | Arg Type | Function                                               | Input              | Output  |
 |----------|--------------------------------------------------------|--------------------|---------|
-| Number   | Choose the nth item from the list (starting from 0)    | `[1 2 3] 1 I`      | `2`     |
-| List     | Use each item in the second list to index the first    | `"abc" [1 1 2] I`  | `"bbc"` |
-| Block    | Filter the list. Take all items that satisfy the block | `[1 1 2 2] {1=} I` | `[1 1]` |
+| Number   | Choose the nth item from the list (starting from 0)    | `[1 2 3].[1]`      | `2`     |
+| List     | Use each item in the second list to index the first    | `"abc".[1 1 2]`    | `"bbc"` |
+| Block    | Filter the list. Take all items that satisfy the block | `[1 1 2 2].[{1=}]` | `[1 1]` |
 
-### Range Operator
+
+Lists can also be indexed using the `I` or `.I` operators. The `.I` operator will leave both the list and the element on the stack.
+
+```
+aya> ["the" "cat" "in" "the" "hat"]:list
+[ "the" "cat" "in" "the" "hat" ] 
+aya> list 0 I
+"the" 
+aya> list :1 .I
+[ "the" "cat" "in" "the" "hat" ] "hat" 
+```
+
+### Modifying Lists
+
+Extend (`K`)
+
+```
+aya> [1 2 3] :list
+[ 1 2 3 ] 
+aya> list [4 5 6] K
+[ 1 2 3 4 5 6 ] 
+aya> list
+[ 1 2 3 4 5 6 ] 
+```
+
+Reshape (`L`)
+
+```
+aya> 9R [3 3] L
+[ [ 1 2 3 ] [ 4 5 6 ] [ 7 8 9 ] ] 
+aya> [1 2] [2 2 2] L
+[ [ [ 1 2 ] [ 1 2 ] ] [ [ 1 2 ] [ 1 2 ] ] ] 
+aya> 100R [2 3] L
+[ [ 1 2 3 ] [ 4 5 6 ] ]
+```
+
+Flatten (`.F`)
+
+```
+aya> [[1 2] [3] 4 [[5] 6]] .F
+[ 1 2 3 4 5 6 ] 
+```
+
+Pop from front / back
+
+```
+aya> [1 2 3] B
+[ 1 2 ] 3 
+aya> [1 2 3] V
+[ 2 3 ] 1 
+```
+
+Append to front / back
+
+```
+aya> 1 [2 3] .B
+[ 2 3 1 ] 
+aya> 1 [2 3] .V
+[ 1 2 3 ] 
+```
+
+### Generators
+
+#### Range (`R`)
 
 One item: create a range from `1` (or `'a'`) to that number.
 
@@ -129,4 +219,14 @@ If a block is not given on the right side, `#` will collect items until an opera
 ```
 .# Also the same as the previous line
 [1 2 3] 1 # + .# => [2 3 4]
+```
+
+This operator can be used to construct for loops on variables
+
+```
+"hello" :str;
+str # {c,
+    c toupper
+}
+=> "HELLO"
 ```
