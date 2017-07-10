@@ -11,14 +11,14 @@ Character literals are created using single quotes. Most characters do not need 
 
 Using a `\` after a single quote denotes a special character. Special characters always need a closing single quote.
 
-### Unicode character literals
+### Hex character literals
 
-Unicode characters are written using a `'\U___'` and need closing quotes. A space after the U is optional
+Hex literal characters are written using a `'\x___'` and need closing quotes.
 
 ```
-aya> '\U 00FF'
+aya> '\x00FF'
 'ÿ'
-aya> '\U00A1'
+aya> '\x00A1'
 '¡'
 ```
 
@@ -67,7 +67,7 @@ Strings can contain special characters using `\{___}`. Brackets can contain name
 ```
 "Jack \{heart}s Jill"         .# => "Jack ♥s Jill"
 "sin(\{theta}) = \{alpha}"    .# => "sin(θ) = α"
-"\{U00BF}Que tal?"            .# => "¿Que tal?"
+"\{x00BF}Que tal?"            .# => "¿Que tal?"
 ```
 
 Strings are essentially a list of characters, so any list operator that can be used on lists can be can be used on strings.
@@ -75,7 +75,7 @@ Strings are essentially a list of characters, so any list operator that can be u
 ```
 "Hello " "world!" K  .# => "Hello world!"
 ['s't'r'i'n'g]       .# => "string"
-"abcde" 2 I          .# => 'c'
+"abcde".[2]          .# => 'c'
 ```
 
 ## String Interpolation
@@ -84,7 +84,7 @@ Use the `$` character within a string to evaluate the variable or statement foll
 If used with a variable name, evaluate the variable name.
 
 ```
-aya> 5:num;	.# Assign the number 5 to the variable `num`
+aya> 5:num;
 aya> "I have $num apples"
 "I have 5 apples"
 ```
