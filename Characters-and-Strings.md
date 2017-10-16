@@ -34,7 +34,7 @@ Many characters have names. All names consist only of lowercase alphabetical cha
 '\t'         .# => <tab>
 ```
 
-To add or override a named character from within element, use the `Mk` operator. 
+To add or override a named character from within Aya, use the `Mk` operator. 
 
 ```
 aya> '\integral'
