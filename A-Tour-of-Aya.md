@@ -46,7 +46,7 @@ The following will call `myfun` and assign 1 to `a`, 2 to `b`, and 3 to `c` with
 Block headers may include type assertions and local variable initializers.
 
 ```
-{a::num b::str, x(10) y z("hello"),
+{a::num b::str : x(10) y z("hello"),
   [a b x y z]
 }:myfun
 
