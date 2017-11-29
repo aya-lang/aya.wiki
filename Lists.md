@@ -77,6 +77,15 @@ aya> list :1 .I
 
 ### Modifying Lists
 
+Use the following syntax to set elements of a list
+
+```
+item list.:[i]
+```
+which is equivalent to `list[i] = item` in C-style languages.
+
+
+
 Extend (`K`)
 
 ```
@@ -229,4 +238,30 @@ str # {c,
     c toupper
 }
 => "HELLO"
+```
+
+The `:#` operator works the same way except it always take a list on the left and a block on the right:
+
+```
+list :# {block}
+```
+
+```
+aya> [1 2 3] :# {3+}
+[ 4 5 6 ] 
+
+aya> [1 2 3] 3 :# +
+ERROR: Empty stack at operator ':#'
+
+aya> [1 2 3] 3 # +
+[ 4 5 6 ] 
+
+aya> [1 2 3] 3 :# {+}
+TYPE ERROR: Type error at (:#):
+	Expected ((L:#B|D:#B))
+	Recieved ({+} 3 )
+stack:
+	[ 1 2 3 ] 
+just before:
+
 ```
