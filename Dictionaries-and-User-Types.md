@@ -63,6 +63,33 @@ aya> 9 d.:c
 } 
 ```
 
+They may also be dynamically assigned using the following syntax:
+
+```
+item dict.:[key]
+```
+
+where `key` is a `Symbol`.
+
+For example:
+
+```
+aya> {, 0:x } :dict;
+aya> 1 dict.:[::y]
+aya> dict
+{,
+  0:x;
+  1:y;
+} 
+
+aya> dict :# {k v, v 1 + dict.:[k]}
+aya> dict
+{,
+  1:x;
+  2:y;
+} 
+```
+
 # Metatables
 
 In Aya, metatables can be used to define custom types with separate functionality and moderate operator overloading. User types are represented internally as an array of objects paired with a dictionary. 
