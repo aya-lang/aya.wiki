@@ -60,19 +60,28 @@ aya> list.[{E 3 =}]
 | Arg Type | Function                                               | Input              | Output  |
 |----------|--------------------------------------------------------|--------------------|---------|
 | Number   | Choose the nth item from the list (starting from 0)    | `[1 2 3].[1]`      | `2`     |
-| List     | Use each item in the second list to index the first    | `"abc".[1 1 2]`    | `"bbc"` |
+| List     | Use each item in the second list to index the first    | `"abc".[1 2 2]`    | `"bcc"` |
 | Block    | Filter the list. Take all items that satisfy the block | `[1 1 2 2].[{1=}]` | `[1 1]` |
 
 
-Lists can also be indexed using the `I` or `.I` operators. The `.I` operator will leave both the list and the element on the stack.
+Lists can also be indexed using the `I` operator:
 
 ```
 aya> ["the" "cat" "in" "the" "hat"]:list
 [ "the" "cat" "in" "the" "hat" ] 
 aya> list 0 I
 "the" 
-aya> list :1 .I
-[ "the" "cat" "in" "the" "hat" ] "hat" 
+aya> list :1 I
+"hat" 
+```
+
+`.I` operator takes a default value if the index is out of bounds:
+
+```
+aya> ["hello" "world"] 0 "nope" .I
+"hello" 
+aya> ["hello" "world"] 9 "nope" .I
+"nope"
 ```
 
 ### Modifying Lists
@@ -95,6 +104,18 @@ aya> list [4 5 6] K
 [ 1 2 3 4 5 6 ] 
 aya> list
 [ 1 2 3 4 5 6 ] 
+```
+
+Join (`J`)
+
+*Similar to `K` but never modifies either list*
+
+```
+aya> [1 2 3] :list;
+aya> list [4 5 6] J
+[ 1 2 3 4 5 6 ] 
+aya> list
+[ 1 2 3 ] 
 ```
 
 Reshape (`L`)
@@ -141,7 +162,7 @@ One item: create a range from `1` (or `'a'`) to that number.
 
 ```
 10 R    .# => [1 2 3 4 5 6 7 8 9 10]
-'d R    .# => "abcd"
+'B R    .# => "...56789:;<=>?@AB" (from char code `1` to the input char)
 ```
 
 Two items: create a range from the first to the second.
@@ -149,12 +170,14 @@ Two items: create a range from the first to the second.
 ```
 [5 10] R     .# => [5 6 7 8 9 10]
 ['z 'w] R    .# => "zyxw"
+"zw" R       .# => "zyxw"
 ```
 
 Three items: create a range from the first to the third using the second as a step.
 
 ```
 [0 0.5 2] R      .# => [0 0.5 1.0 1.5 2.0]
+[2 2.5 4] R      .# => [2 2.5 3 3.5 4]
 ```
 
 ## List comprehension
@@ -204,7 +227,7 @@ If there are two or more lists used as the first argument of a list comprehensio
 aya> [ [1 2 3][4 5 6], +]
 [5 7 9]
 
-aya> [ "hello" "world", K]
+aya> [ "hello" "world", J]
 [ "hw" "eo" "lr" "ll" "od" ]
 ```
 
@@ -230,7 +253,7 @@ If a block is not given on the right side, `#` will collect items until an opera
 [1 2 3] 1 # + .# => [2 3 4]
 ```
 
-This operator can be used to construct for loops on variables
+This operator can be used to construct *"for loops"* on variables
 
 ```
 "hello" :str;
@@ -240,7 +263,7 @@ str # {c,
 => "HELLO"
 ```
 
-The `:#` operator works the same way except it always take a list on the left and a block on the right:
+The `:#` operator works the same way except it *always* takes a list on the left and a block on the right:
 
 ```
 list :# {block}
