@@ -1,68 +1,6 @@
 # Table of Contents
 
-- [Overview](#overview)
-- [Comments](#comments)
-  * [Line Comments](#line-comments)
-  * [Block Comments](#block-comments)
-- [Variables](#variables)
-  * [Special Variables](#special-variables)
-- [Numbers](#numbers)
-  * [Integers & Decimals](#integers---decimals)
-  * [Negative Numbers](#negative-numbers)
-  * [Big Numbers](#big-numbers)
-  * [Hexadecimal Literals](#hexadecimal-literals)
-  * [Binary Literals](#binary-literals)
-  * [Scientific/"e" Notation](#scientific--e--notation)
-  * [Fractional Numbers](#fractional-numbers)
-  * [PI Times](#pi-times)
-  * [Root Constants](#root-constants)
-  * [Number Constants](#number-constants)
-- [Characters](#characters)
-  * [Standard Characters](#standard-characters)
-  * [Hex Character Literals](#hex-character-literals)
-  * [Named Character Literals](#named-character-literals)
-- [Strings](#strings)
-  * [Standard String Literals](#standard-string-literals)
-  * [Special Characters in Strings](#special-characters-in-strings)
-  * [String Interpolation](#string-interpolation)
-  * [Long String Literals](#long-string-literals)
-- [Symbols](#symbols)
-- [Lists](#lists)
-  * [List Literals](#list-literals)
-  * [List Stack Captures](#list-stack-captures)
-  * [List Comprehensions](#list-comprehensions)
-  * [Indexing](#indexing)
-    + [Get a value from a list](#get-a-value-from-a-list)
-    + [Set a value at an index in a list](#set-a-value-at-an-index-in-a-list)
-- [Dictionaries](#dictionaries)
-  * [Dictionary Literals](#dictionary-literals)
-  * [Getting Values](#getting-values)
-  * [Setting Values](#setting-values)
-- [Blocks](#blocks)
-  * [Basic Blocks](#basic-blocks)
-  * [Short Block Notation](#short-block-notation)
-  * [Block Headers](#block-headers)
-    + [Arguments](#arguments)
-    + [Local Variables](#local-variables)
-- [Operators](#operators)
-  * [Standard Operators](#standard-operators)
-  * ["Dot" Operators](#-dot--operators)
-    + [Exceptions](#exceptions)
-    + [Dereference Without Executing (`.<grave>`)](#dereference-without-executing----grave---)
-  * ["Colon" Operators](#-colon--operators)
-    + [Exceptions](#exceptions-1)
-  * ["Misc" Operators](#-misc--operators)
-  * [Non-Standard "Infix" Stack Operators](#non-standard--infix--stack-operators)
-    + [List Map (`:#`)](#list-map-------)
-    + [List Map Shorthand (`#`)](#list-map-shorthand------)
-    + [Capture Instructions (`:\``)](#capture-instructions--------)
-  * [Extension Operators](#extension-operators)
-- [User Types](#user-types)
-  * [Struct](#struct)
-    + [Defining A Struct](#defining-a-struct)
-    + [Create Instance Of Struct](#create-instance-of-struct)
-    + [Accessing Values of a Struct](#accessing-values-of-a-struct)
-    + [Struct Member Functions](#struct-member-functions)
+*See right panel for table of contents*
 
 # Overview
 
@@ -949,6 +887,31 @@ aya> p.format
 "<1, 2>" 
 ```
 
+# Golf Utilities
 
+## Golf Constants
+
+Any single-character key stored in `__cdict__` can be accessed using `¢` + that character
+
+```
+aya> {, "Hello!":'!' 10:a }:__cdict__
+{,
+  "Hello!":'!';
+} 
+aya> ¢!
+"Hello!" 
+aya> ¢a
+10
+```
+
+`golf` standard library defines many useful variables in `__cdict__`
+
+```
+aya> import ::golf
+aya> ¢Q
+[ "QWERTYUIOP" "ASDFGHJKL" "ZXCVBNM" ] 
+aya> ¢½
+[ 1 2 ] 
+```
 
 
