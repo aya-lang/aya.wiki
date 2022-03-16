@@ -1,5 +1,6 @@
-#Characters 
+# Characters 
 
+*See [Syntax Overview: Characters](./Syntax-Overview#characters)
 Character literals are created using single quotes. Most characters do not need closing quotes.
 
 ```
