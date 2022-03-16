@@ -1,5 +1,7 @@
 # Lists
 
+*See [Syntax Overview: Lists](https://github.com/aya-lang/aya/wiki/Syntax-Overview#lists)*
+
 List literals are created using square brackets and do not need commas. Literals are first evaluated as their own stack. The results remaining on the stack become the list items.
 
 ```
@@ -84,7 +86,7 @@ aya> ["hello" "world"] 9 "nope" .I
 "nope"
 ```
 
-### Modifying Lists
+
 
 Use the following syntax to set elements of a list
 
@@ -93,9 +95,11 @@ item list.:[i]
 ```
 which is equivalent to `list[i] = item` in C-style languages.
 
+### Essential List Operators
 
+*See [Operators](https://github.com/aya-lang/aya/wiki/Operators)*
 
-Extend (`K`)
+#### Extend (`K`)
 
 ```
 aya> [1 2 3] :list
@@ -106,7 +110,7 @@ aya> list
 [ 1 2 3 4 5 6 ] 
 ```
 
-Join (`J`)
+#### Join (`J`)
 
 *Similar to `K` but never modifies either list*
 
@@ -118,7 +122,7 @@ aya> list
 [ 1 2 3 ] 
 ```
 
-Reshape (`L`)
+#### Reshape (`L`)
 
 ```
 aya> 9R [3 3] L
@@ -129,14 +133,14 @@ aya> 100R [2 3] L
 [ [ 1 2 3 ] [ 4 5 6 ] ]
 ```
 
-Flatten (`.F`)
+#### Flatten (`.F`)
 
 ```
 aya> [[1 2] [3] 4 [[5] 6]] .F
 [ 1 2 3 4 5 6 ] 
 ```
 
-Pop from front / back
+#### Pop from front / back
 
 ```
 aya> [1 2 3] B
@@ -145,7 +149,7 @@ aya> [1 2 3] V
 [ 2 3 ] 1 
 ```
 
-Append to front / back
+#### Append to front / back
 
 ```
 aya> 1 [2 3] .B
