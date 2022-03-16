@@ -796,6 +796,8 @@ aya> [1 2 3] :# {1 +}
 
 ### List Map Shorthand (`#`)
 
+*See [Broadcast Operator](https://github.com/aya-lang/aya/wiki/Lists#the-broadcast-operator)*
+
 Same as `:#` but automatically creates a block using [short block notation](#short-block-notation)
 
 
