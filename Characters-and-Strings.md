@@ -1,6 +1,7 @@
 # Characters 
 
-*See [Syntax Overview: Characters](./Syntax-Overview#characters)
+*See [Syntax Overview: Characters](./Syntax-Overview#characters)*  
+
 Character literals are created using single quotes. Most characters do not need closing quotes.
 
 ```
@@ -48,6 +49,8 @@ aya> '\integral'
 ```
 
 # Strings
+
+*See [Syntax Overview: Strings](./Syntax-Overview#strings)*  
 
 Strings are created using the double quote character `"`.
 
